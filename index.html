@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Air Asia – Flight Management</title>
+    <link rel="icon" type="image/svg+xml" href="https://www.svgrepo.com/show/303147/airplane-takeoff-1.svg"/>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#flights">Flights</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <figure>
+            <img src="images/logo.png" alt="Airline Logo" class="logo" />
+            <figcaption>SkyIndia Airlines</figcaption>
+        </figure>
+        <h1>Air Asia – Flight Management</h1>
+    </header>
+
+    <section id="flight-section">
+        <form id="flight-form">
+            <input type="hidden" id="flight-id" />
+            
+            <label for="flight-number">Flight Number:</label>
+            <input type="text" id="flight-number" name="flight-number" required pattern="[A-Z0-9]{3,6}" title="Flight number should be 3–6 alphanumeric characters.">
+
+            <label for="origin">Origin:</label>
+            <input type="text" id="origin" name="origin" required minlength="3">
+
+            <label for="destination">Destination:</label>
+            <input type="text" id="destination" name="destination" required minlength="3">
+
+            <label for="departure-date">Departure Date:</label>
+            <input type="date" id="departure-date" name="departure-date" required>
+
+            <label for="departure-time">Departure Time:</label>
+            <input type="time" id="departure-time" name="departure-time" required>
+
+            <label for="aircraft">Aircraft Type:</label>
+            <select id="aircraft" name="aircraft" required>
+                <option value="" disabled selected>Select Aircraft</option>
+                <option value="Airbus A320">Airbus A320</option>
+                <option value="Boeing 737">Boeing 737</option>
+                <option value="ATR 72">ATR 72</option>
+            </select>
+
+            <label for="seats">Total Seats:</label>
+            <input type="number" id="seats" name="seats" required min="50" max="500">
+
+            <label for="booked-seats">Booked Seats:</label>
+            <input type="number" id="booked-seats" name="booked-seats" required min="0">
+
+            <label for="price">Ticket Price (₹):</label>
+            <input type="number" id="price" name="price" required min="1000">
+
+            <label for="status">Status:</label>
+            <select id="status" name="status" required>
+                <option value="On Time">On Time</option>
+                <option value="Delayed">Delayed</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <button type="submit" id="save-btn">Add Flight</button>
+            <button type="reset" class="btn">Reset</button>
+        </form>
+
+        <div id="search-sort">
+            <input type="text" id="search" placeholder="Search flights by origin">
+            <select id="sort">
+                <option value="date">Sort by Date</option>
+                <option value="price">Sort by Price</option>
+                <option value="seats">Sort by Seats</option>
+            </select>
+            <button id="clear" class="btn">Clear All Flights</button>
+        </div>
+    </section>
+
+    <section id="flights">
+        <h2>Available Flights</h2>
+        <table id="flights-table">
+            <thead>
+                <tr>
+                    <th>Flight Number</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Aircraft</th>
+                    <th>Seats</th>
+                    <th>Booked</th>
+                    <th>Occupancy</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </section>
+
+    <dialog id="confirm-dialog">
+        <p>Are you sure you want to delete this flight?</p>
+        <button id="confirm-yes">Yes</button>
+        <button id="confirm-no">No</button>
+    </dialog>
+</body>
+</html>
